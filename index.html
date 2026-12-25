@@ -1,350 +1,246 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pablo Oro Instrumentos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pablo Oro Instrumentos · Opción A · Noche (negro, bordó como acento)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400&family=Hanken+Grotesk:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg-0:#0a0806; --bg-1:#120e0c; --bg-2:#1a1411; --bg-3:#241c17;
-  --ink:#efe5d2; --ink-dim:#a89d89; --ink-mute:#6a5f50;
-  --gold:#b8946a; --gold-dim:#7a6042; --line:rgba(184,148,106,.22);
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
-}
+:root{--negro:#0d0802;--oliva:#4d6b3f;--crema:#fffbf5;
+  --titulo:'Antonio',Impact,'Arial Narrow',sans-serif;
+  --cuerpo:'Halyard Display','Hanken Grotesk','Helvetica Neue',Arial,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg-0);color:var(--ink);font-family:var(--serif);font-weight:300;line-height:1.5}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.45;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .92 0 0 0 0 .86 0 0 0 0 .74 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body{font-family:var(--cuerpo);font-weight:300;line-height:1.55;background:var(--negro);color:var(--crema)}
 a{color:inherit;text-decoration:none}
+.tone-dark{--bg:#0d0802;--ink:#fffbf5;--ink2:rgba(255,251,245,.68);--title:#fffbf5;--acc:#4d6b3f;--accInk:#fffbf5;--line:rgba(255,251,245,.16);--ph:#1b130b}
+.tone-dark2{--bg:#150d06;--ink:#fffbf5;--ink2:rgba(255,251,245,.68);--title:#fffbf5;--acc:#4d6b3f;--accInk:#fffbf5;--line:rgba(255,251,245,.16);--ph:#22180e}
+.tone-light{--bg:#fffbf5;--ink:#0d0802;--ink2:rgba(13,8,2,.68);--title:#4d6b3f;--acc:#4d6b3f;--accInk:#fffbf5;--line:rgba(77,107,63,.22);--ph:#f1e8da}
+.tone-light2{--bg:#f7f0e4;--ink:#0d0802;--ink2:rgba(13,8,2,.68);--title:#4d6b3f;--acc:#4d6b3f;--accInk:#fffbf5;--line:rgba(77,107,63,.22);--ph:#ebe0cf}
+.tone-bordo{--bg:#4d6b3f;--ink:#fffbf5;--ink2:rgba(255,251,245,.78);--title:#fffbf5;--acc:#fffbf5;--accInk:#4d6b3f;--line:rgba(255,251,245,.25);--ph:#5d7b4d}
+.tone{background:var(--bg);color:var(--ink)}
+.grunge{position:relative}
+.grunge::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -9 5.2'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
 
 /* NAV */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-  padding:14px 56px;background:linear-gradient(to bottom,rgba(10,8,6,.96),rgba(10,8,6,.78));
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav img{height:48px;display:block}
-.nav ul{display:flex;gap:34px;list-style:none;font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim)}
-.nav ul a{padding:6px 0;border-bottom:1px solid transparent;transition:.3s}
-.nav ul a:hover{color:var(--ink);border-color:var(--gold)}
-
-.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:46px;height:46px;padding:0;background:transparent;border:1px solid rgba(239,229,210,.45);-webkit-appearance:none;appearance:none;cursor:pointer;position:relative;z-index:2}
-.burger span{display:block;width:24px;height:2px;min-height:2px;background-color:#efe5d2;border-radius:1px;transition:.3s}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 48px;border-bottom:1px solid var(--line)}
+.nav img{height:52px;display:block}
+.nav ul{display:flex;gap:30px;list-style:none;align-items:center;font-family:var(--titulo);font-size:20px;letter-spacing:.02em}
+.nav ul a{padding:4px 2px;opacity:.9;transition:.25s}
+.nav ul a:hover{opacity:1;color:var(--title)}
+.nav ul a.pill{background:var(--acc);color:var(--accInk);padding:5px 18px;border-radius:999px;opacity:1}
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:46px;height:46px;padding:0;background:transparent;border:1px solid var(--ink);border-radius:12px;-webkit-appearance:none;appearance:none;cursor:pointer;position:relative;z-index:2}
+.burger span{display:block;width:24px;height:2px;background-color:var(--ink);border-radius:1px;transition:.3s}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px;padding:120px 24px 80px;
-  background:radial-gradient(ellipse at 50% 40%,var(--bg-3) 0%,var(--bg-1) 55%,var(--bg-0) 100%);position:relative}
-.hero img{width:min(380px,62vw);filter:drop-shadow(0 6px 28px rgba(0,0,0,.7))}
-.brand{font-family:var(--sans);font-size:11px;letter-spacing:.55em;text-transform:uppercase;display:inline-flex;align-items:center;gap:18px}
-.brand::before,.brand::after{content:"";width:38px;height:1px;background:var(--gold)}
-.tag{font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--ink-dim);max-width:560px}
-.scroll{position:absolute;bottom:32px;font-family:var(--sans);font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--ink-mute)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:130px 24px 90px;position:relative;overflow:hidden}
+.hero img{width:min(330px,60vw);position:relative;z-index:2}
+.hero .t{font-family:var(--titulo);font-size:clamp(34px,5vw,60px);letter-spacing:.04em;color:var(--title);text-transform:uppercase;position:relative;z-index:2}
+.hero .st{font-family:var(--titulo);font-weight:300;font-size:clamp(18px,2vw,26px);letter-spacing:.3em;text-transform:uppercase;position:relative;z-index:2;opacity:.9}
+.hero .tag{font-size:clamp(17px,1.6vw,21px);color:var(--ink2);position:relative;z-index:2}
+.hero .scroll{position:absolute;bottom:28px;font-family:var(--titulo);font-weight:300;letter-spacing:.35em;text-transform:uppercase;font-size:14px;opacity:.6;z-index:2}
 
-/* SECTIONS */
-section.s{padding:120px 80px;border-top:1px solid var(--line)}
-section.s:nth-of-type(even){background:var(--bg-1)}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.num{font-family:var(--sans);font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-h2{font-weight:300;font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-.01em}
-.head p{font-style:italic;font-size:18px;color:var(--ink-dim);max-width:340px;text-align:right}
-h3{font-weight:400;font-size:28px;margin-bottom:4px}
-.sub{font-style:italic;color:var(--ink-dim);font-size:16px}
-.lbl{font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
-
-/* PHOTO PLACEHOLDER */
-.ph{position:relative;background:linear-gradient(135deg,var(--bg-2),var(--bg-3));border:1px solid var(--line);
-  box-shadow:0 30px 60px -20px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ph::before{content:"";position:absolute;inset:12px;border:1px dashed rgba(184,148,106,.25)}
-.ph span{font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-mute);text-align:center;padding:0 20px}
+.hero img.herobg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.32;z-index:0}
+.hero .shade{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(13,8,2,.4),rgba(13,8,2,.93) 88%)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph:has(img)::before{display:none}
+.ph.fit img{inset:6%;width:88%;height:88%;object-fit:contain;border-radius:6px}
+.about p{max-width:640px;font-size:18px}
+.about .lead{font-family:var(--titulo);font-weight:300;font-size:clamp(24px,2.4vw,32px);line-height:1.25;text-transform:uppercase;letter-spacing:.03em;color:var(--title);margin-bottom:24px}
+/* fotos al 50% */
+.ph{width:62.5%;margin-inline:auto}
+.card{text-align:center}
+/* SECCIONES */
+section.s{padding:120px 80px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:60px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.num{font-family:var(--titulo);font-weight:300;font-size:16px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+h2{font-family:var(--titulo);font-weight:400;text-transform:uppercase;font-size:clamp(32px,4.9vw,64px);line-height:.98;color:var(--title);letter-spacing:.01em}
+.head p{font-size:18px;color:var(--ink2);max-width:320px;text-align:right}
+h3{font-family:var(--titulo);font-weight:400;font-size:30px;text-transform:uppercase;letter-spacing:.03em;color:var(--title);margin-bottom:2px}
+.sub{color:var(--ink2);font-size:16px}
+.group{font-family:var(--titulo);font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:16px;opacity:.7;margin:0 0 26px}
+.cta{display:inline-block;margin-top:16px;font-family:var(--titulo);font-size:19px;background:var(--acc);color:var(--accInk);padding:6px 24px;border-radius:999px}
+
+.ph{position:relative;background:var(--ph);border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 26px 50px -22px rgba(0,0,0,.55)}
+.ph::before{content:"";position:absolute;inset:12px;border:1px dashed var(--line);border-radius:10px}
+.ph span{font-family:var(--titulo);font-weight:300;font-size:15px;letter-spacing:.3em;text-transform:uppercase;opacity:.55;text-align:center;padding:0 20px}
 .r34{aspect-ratio:3/4}.r43{aspect-ratio:4/3}.r169{aspect-ratio:16/9}.r11{aspect-ratio:1/1}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:44px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.card .meta{padding-top:20px}
 
-/* GRIDS */
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:48px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.card .meta{padding-top:22px}
-.card .cta{display:inline-block;margin-top:16px;font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold-dim);padding-bottom:4px}
-.group{font-family:var(--sans);font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--ink-mute);margin:0 0 28px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.chip{aspect-ratio:3/4;border-radius:18px;box-shadow:0 24px 44px -18px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.chip::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.28))}
+.wood{background:repeating-linear-gradient(92deg,#8a4a2a 0 6px,#7a3f22 6px 11px,#9a5632 11px 19px)}
+.sw h3{font-size:24px;margin-top:14px}
 
-/* COLORES */
-.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
-.sw .chip{aspect-ratio:3/4;box-shadow:0 24px 44px -16px rgba(0,0,0,.85);border:1px solid rgba(239,229,210,.12);position:relative}
-.sw .chip::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 45%,rgba(0,0,0,.25))}
-.sw .wood{background:repeating-linear-gradient(92deg,#8a5a34 0 6px,#7a4c2a 6px 11px,#94623a 11px 19px)}
-.sw h3{font-size:22px;margin-top:16px}
-.sw .f{margin-top:20px}
-
-/* DISEÑO / FABRICACION */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .split.rev .txt{order:2}
-.txt p{font-size:19px;color:var(--ink-dim);max-width:500px;margin-bottom:18px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px}
-.step{border-top:1px solid var(--gold-dim);padding-top:18px}
-.step .n{font-style:italic;color:var(--gold);font-size:22px}
-.step h3{font-size:22px;margin:6px 0 4px}
+.txt p{font-size:19px;color:var(--ink2);max-width:520px;margin-bottom:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:60px}
+.step{border-top:2px solid var(--acc);padding-top:16px}
+.step .n{font-family:var(--titulo);font-size:26px;color:var(--title)}
+.step h3{font-size:24px}
 
 /* CONTACTO */
-.interest{font-style:italic;font-size:clamp(28px,3.4vw,42px);color:var(--ink);margin-bottom:40px}
+.interest{font-family:var(--titulo);font-weight:300;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase;letter-spacing:.04em;margin-bottom:36px}
 form.c{max-width:820px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.row.three{grid-template-columns:repeat(3,1fr)}
-.fld{margin-bottom:32px}
-.fld label{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.fld input,.fld select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);padding:10px 0 12px;font-family:var(--serif);font-size:20px;font-weight:300;color:var(--ink);outline:none;border-radius:0}
-.fld input:focus,.fld select:focus{border-color:var(--gold)}
-.fld select option{background:var(--bg-2);color:var(--ink)}
-.send{display:inline-block;margin-top:8px;font-family:var(--sans);font-size:11px;letter-spacing:.4em;text-transform:uppercase;background:var(--ink);color:var(--bg-0);padding:18px 44px;transition:.3s}
-.send:hover{background:var(--gold)}
-.note{font-style:italic;font-size:14px;color:var(--ink-mute);margin-top:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:32px}.row.three{grid-template-columns:repeat(3,1fr)}
+.fld{margin-bottom:30px}
+.fld label{display:block;font-family:var(--titulo);font-weight:300;font-size:15px;letter-spacing:.3em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.fld input,.fld select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--ink);padding:8px 0 10px;font-family:var(--cuerpo);font-size:19px;font-weight:300;color:var(--ink);outline:none;border-radius:0}
+.fld select option{background:#fffbf5;color:#0d0802}
+.send{display:inline-block;margin-top:6px;font-family:var(--titulo);font-size:22px;background:var(--acc);color:var(--accInk);padding:10px 46px;border-radius:999px;transition:.25s}
+.send:hover{filter:brightness(1.15)}
+.note{font-size:14px;color:var(--ink2);margin-top:14px}
 
-/* FOOTER */
-.social{display:flex;justify-content:center;gap:48px;margin:8px 0 36px;flex-wrap:wrap}
-.social div{text-align:center}
-.social a{font-family:var(--sans);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--gold-dim);padding-bottom:4px}
-.social small{display:block;margin-top:10px;font-style:italic;font-size:14px;color:var(--ink-mute)}
-footer{padding:64px 80px 36px;border-top:1px solid var(--line);background:var(--bg-0);text-align:center}
-footer img{height:60px;opacity:.85;margin-bottom:18px}
-footer .l{font-family:var(--sans);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-mute)}
+footer{padding:64px 80px 34px;text-align:center}
+footer img{height:64px;margin-bottom:18px}
+.social{display:flex;justify-content:center;gap:44px;margin:6px 0 32px;flex-wrap:wrap}
+.social a{font-family:var(--titulo);font-size:22px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.social small{display:block;margin-top:8px;color:var(--ink2);font-size:14px}
+.fl{font-family:var(--titulo);font-weight:300;font-size:15px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
 
 @media(max-width:900px){
-  .nav{padding:12px 20px;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .burger{display:flex}
-  .nav ul{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-    background:rgba(10,8,6,.97);font-size:14px;opacity:0;visibility:hidden;transition:.3s}
-  .nav.open ul{opacity:1;visibility:visible}
-  .nav.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-  .nav.open .burger span:nth-child(2){opacity:0}
-  .nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-  section.s{padding:72px 24px}
-  .head{flex-direction:column;align-items:flex-start}.head p{text-align:left}
-  .g2,.g3,.split{grid-template-columns:1fr;gap:36px}.split.rev .txt{order:0}
-  .sw{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}
-  .row,.row.three{grid-template-columns:1fr;gap:0}
+ .nav{padding:10px 18px}.burger{display:flex}
+ .nav ul{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:24px;font-size:30px;background:var(--bg);opacity:0;visibility:hidden;transition:.3s}
+ .nav.open ul{opacity:1;visibility:visible}
+ .nav.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ .nav.open .burger span:nth-child(2){opacity:0}
+ .nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ section.s{padding:72px 22px}
+ .head{flex-direction:column;align-items:flex-start}.head p{text-align:left}
+ .g2,.g3,.split{grid-template-columns:1fr;gap:34px}.ph{width:85%}.g4{grid-template-columns:1fr 1fr;gap:20px}.split.rev .txt{order:0}
+ .sw{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}
+ .row,.row.three{grid-template-columns:1fr;gap:0}
+ footer{padding:56px 22px 30px}
 }
-</style>
-</head>
-<body>
-
-<header class="nav">
-  <a href="#inicio"><img src="img/logo_cream.png" alt="Pablo Oro"></a>
+</style></head><body>
+<header class="nav tone tone-bordo">
+  <a href="#inicio"><img src="img/logo_crema.png" alt="Pablo Oro"></a>
   <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul>
-    <li><a href="#productos">Instrumentos</a></li>
-    <li><a href="#modelos">Modelos</a></li>
-    <li><a href="#colores">Colores</a></li>
-    <li><a href="#diseno">Diseño</a></li>
-    <li><a href="#fabricacion">Fabricación</a></li>
-    <li><a href="#experiencias">Experiencias</a></li>
-    <li><a href="#acerca">Acerca de</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#productos">instrumentos</a></li>
+    <li><a href="#modelos">modelos</a></li>
+    <li><a href="#colores">colores</a></li>
+    <li><a href="#diseno">diseño</a></li>
+    <li><a href="#fabricacion">fabricación</a></li>
+    <li><a href="#experiencias">experiencias</a></li>
+    <li><a href="#acerca">sobre nosotros</a></li>
+    <li><a class="pill" href="#contacto">contactanos</a></li>
   </ul>
 </header>
 
-<!-- INICIO -->
-<div class="hero" id="inicio">
-  <img src="img/logo_cream.png" alt="Pablo Oro">
-  <span class="brand">Pablo Oro Instrumentos</span>
-  <p class="tag">Calidad y diseño</p>
-  <span class="scroll">Descubrir ↓</span>
+<div class="hero tone grunge tone-dark" id="inicio">
+  <img class="herobg" src="img/instrumentos.jpg" alt=""><div class="shade"></div>
+  <img src="img/logo_crema.png" alt="Pablo Oro">
+  <div class="t">Pablo Oro</div>
+  <div class="st">Instrumentos</div>
+  <p class="tag">Una historia detrás de cada instrumento</p>
+  <span class="scroll">descubrir ↓</span>
 </div>
 
-<!-- 01 PRODUCTOS -->
-<section class="s" id="productos">
-  <div class="head">
-    <div><div class="num">01 · Instrumentos</div><h2>Guitarras <em>&amp;</em> Bajos</h2></div>
-    <p>Dos Instrumentos, mismo diseño</p>
-  </div>
+<section class="s tone tone-dark2" id="productos">
+  <div class="head"><div><div class="num">01 · Instrumentos</div><h2>Guitarras &amp; Bajos</h2></div><p>Dos Instrumentos, mismo diseño</p></div>
   <div class="g2">
-    <a class="card" href="#modelos">
-      <div class="ph r43"><span>Foto · Guitarras</span></div>
-      <div class="meta"><h3>Guitarras</h3><div class="sub">De Los Santos · Miguel Angel</div><span class="cta">Ver modelos</span></div>
-    </a>
-    <a class="card" href="#modelos">
-      <div class="ph r43"><span>Foto · Bajos</span></div>
-      <div class="meta"><h3>Bajos</h3><div class="sub">Adama Bass</div><span class="cta">Ver modelos</span></div>
-    </a>
+    <a class="card" href="#modelos"><div class="ph r11"><img src="img/guitarras.jpg" alt="Guitarras Pablo Oro"></div><div class="meta"><h3>Guitarras</h3><div class="sub">De los Santos · Miguel Angel</div><span class="cta">ver modelos</span></div></a>
+    <a class="card" href="#modelos"><div class="ph r11"><img src="img/bajos.jpg" alt="Bajos Pablo Oro"></div><div class="meta"><h3>Bajos</h3><div class="sub">Adama Bass</div><span class="cta">ver modelos</span></div></a>
   </div>
 </section>
 
-<!-- 02 MODELOS -->
-<section class="s" id="modelos">
-  <div class="head">
-    <div><div class="num">02 · Modelos</div><h2>Modelos</h2></div>
-    <p>Cada modelo, con su carácter propio.</p>
-  </div>
-  <div class="group">Guitarras</div>
-  <div class="g2" style="margin-bottom:72px">
-    <div class="card">
-      <div class="ph r34"><span>Foto · De Los Santos</span></div>
-      <div class="meta"><h3>De Los Santos</h3><div class="sub">Descripción breve del modelo</div><span class="cta">Ver detalle</span></div>
-    </div>
-    <div class="card">
-      <div class="ph r34"><span>Foto · Miguel Angel</span></div>
-      <div class="meta"><h3>Miguel Angel</h3><div class="sub">Descripción breve del modelo</div><span class="cta">Ver detalle</span></div>
-    </div>
-  </div>
-  <div class="group">Bajos</div>
-  <div class="g2">
-    <div class="card">
-      <div class="ph r34"><span>Foto · Adama Bass</span></div>
-      <div class="meta"><h3>Adama Bass</h3><div class="sub">Descripción breve del modelo</div><span class="cta">Ver detalle</span></div>
-    </div>
+<section class="s tone tone-dark" id="modelos">
+  <div class="head"><div><div class="num">02 · Modelos</div><h2>Modelos</h2></div><p>Cada modelo, con su carácter propio.</p></div>
+  <div class="g3">
+    <div class="card"><div class="ph r34"><img src="img/modelo_delossantos.jpg" alt="De los Santos"></div><div class="meta"><h3>De los Santos</h3><div class="sub">Guitarra · descripción breve</div><span class="cta">ver detalle</span></div></div>
+    <div class="card"><div class="ph r34"><img src="img/modelo_miguelangel.jpg" alt="Miguel Angel"></div><div class="meta"><h3>Miguel Angel</h3><div class="sub">Guitarra · descripción breve</div><span class="cta">ver detalle</span></div></div>
+    <div class="card"><div class="ph r34"><img src="img/modelo_adama.jpg" alt="Adama Bass"></div><div class="meta"><h3>Adama Bass</h3><div class="sub">Bajo · descripción breve</div><span class="cta">ver detalle</span></div></div>
   </div>
 </section>
 
-<!-- 03 COLORES -->
-<section class="s" id="colores">
-  <div class="head">
-    <div><div class="num">03 · Colores</div><h2>Colores</h2></div>
-    <p>Acabados pensados para envejecer con dignidad.</p>
-  </div>
-  <div class="sw">
-    <div><div class="chip" style="background:#9bbcd1"></div><h3>Celeste</h3></div>
-    <div><div class="chip" style="background:#6f8f7c"></div><h3>Verde</h3></div>
-    <div><div class="chip" style="background:#7d7a4a"></div><h3>Oliva</h3></div>
-    <div><div class="chip" style="background:#9c3b34"></div><h3>Rojo</h3></div>
-    <div><div class="chip wood"></div><h3>Madera</h3></div>
-  </div>
-  <div class="ph r169" style="margin-top:56px"><span>Foto · Gama de colores</span></div>
-</section>
-
-<!-- 04 DISEÑO -->
-<section class="s" id="diseno">
-  <div class="head">
-    <div><div class="num">04 · Diseño</div><h2>Diseño</h2></div>
-    <p>La forma sigue al sonido.</p>
-  </div>
-  <div class="split">
-    <div class="txt">
-      <p>Texto sobre la filosofía de diseño, las líneas, las proporciones y la inspiración de cada instrumento.</p>
-      <p>Espacio reservado para el texto final.</p>
-    </div>
-    <div class="ph r43"><span>Foto · Plano / Boceto</span></div>
-  </div>
-  <div class="g3" style="margin-top:56px">
-    <div class="ph r11"><span>Foto · Detalle 1</span></div>
-    <div class="ph r11"><span>Foto · Detalle 2</span></div>
-    <div class="ph r11"><span>Foto · Detalle 3</span></div>
+<section class="s tone tone-dark2" id="colores">
+  <div class="head"><div><div class="num">03 · Colores</div><h2>Colores</h2></div><p>Inspirados en los autos clásicos y retro.</p></div>
+  <div class="g4">
+    <div class="card"><div class="ph r34"><img src="img/colores_celeste.jpg" alt="Celeste"></div><div class="meta"><h3>Celeste</h3></div></div>
+    <div class="card"><div class="ph r34"><img src="img/colores_rojo.jpg" alt="Rojo"></div><div class="meta"><h3>Rojo</h3></div></div>
+    <div class="card"><div class="ph r34"><img src="img/colores_verde.jpg" alt="Verde"></div><div class="meta"><h3>Verde</h3></div></div>
+    <div class="card"><div class="ph r34"><img src="img/colores_oliva.jpg" alt="Oliva"></div><div class="meta"><h3>Oliva</h3></div></div>
   </div>
 </section>
 
-<!-- 05 FABRICACION -->
-<section class="s" id="fabricacion">
-  <div class="head">
-    <div><div class="num">05 · Fabricación</div><h2>Fabricación</h2></div>
-    <p>Hecho a mano, pieza por pieza.</p>
-  </div>
-  <div class="split rev">
-    <div class="txt">
-      <p>Texto sobre el proceso artesanal, los materiales y el taller.</p>
-      <p>Espacio reservado para el texto final.</p>
-    </div>
-    <div class="ph r43"><span>Foto · Taller</span></div>
-  </div>
+<section class="s tone tone-dark" id="diseno">
+  <div class="head"><div><div class="num">04 · Diseño</div><h2>Diseño</h2></div><p>La forma sigue al sonido.</p></div>
+  <div class="split"><div class="txt about"><p class="lead">Un instrumento debería reconocerse antes de sonar.</p><p>Todo diseño empieza en papel: un trazo, una curva, una silueta que se repite en la cabeza hasta volverse inevitable. Las líneas de nuestros instrumentos nacen de la estética automotriz de los años 70: formas que parecen en movimiento incluso detenidas, cuerpos amplios, filos precisos y una presencia que se distingue desde lejos.</p><p>Los colores salen del mismo garage imaginario. Celeste, verde, oliva, rojo y madera: tonos de carrocería y de época, pensados para brillar bajo las luces de un escenario y envejecer con dignidad. Cada detalle, del pickguard crema al cromo, responde a una misma idea.</p><p>Tres instrumentos, un mismo ADN: diseño con personalidad, hecho para que quien lo toque sienta que tiene algo propio entre las manos.</p></div><div class="ph r34 fit"><img src="img/diseno_plano_boceto.jpg" alt="Boceto de diseño"></div></div>
+  <div class="g3" style="margin-top:54px"><div class="ph r34"><img src="img/diseno_detalle1_potes.jpg" alt="Detalle controles"></div><div class="ph r34"><img src="img/diseno_detalle2_cuerpo.jpg" alt="Detalle cuerpo"></div><div class="ph r34"><img src="img/diseno_detalle3_pala_logo.jpg" alt="Detalle pala y logo"></div></div>
+  <div class="g3" style="margin-top:36px"><div class="ph r34"><img src="img/diseno_perspectiva1.jpg" alt="Perspectiva 1"></div><div class="ph r34"><img src="img/diseno_perspectiva2.jpg" alt="Perspectiva 2"></div><div class="ph r34"><img src="img/diseno_perspectiva3.jpg" alt="Perspectiva 3"></div></div>
+</section>
+
+<section class="s tone tone-dark2" id="fabricacion">
+  <div class="head"><div><div class="num">05 · Fabricación</div><h2>Fabricación</h2></div><p>Hecho a mano, pieza por pieza.</p></div>
+  <div class="split rev"><div class="txt"><p>Texto sobre el proceso artesanal, los materiales y el taller.</p><p>Espacio reservado para el texto final.</p></div><div class="ph r34"><img src="img/fabricacion_taller.jpg" alt="Taller"></div></div>
   <div class="steps">
     <div class="step"><div class="n">I</div><h3>Selección</h3><div class="sub">Maderas y materiales</div></div>
     <div class="step"><div class="n">II</div><h3>Construcción</h3><div class="sub">Cuerpo y mástil</div></div>
     <div class="step"><div class="n">III</div><h3>Acabado</h3><div class="sub">Color y terminación</div></div>
     <div class="step"><div class="n">IV</div><h3>Ajuste</h3><div class="sub">Electrónica y puesta a punto</div></div>
   </div>
-  <div class="g3" style="margin-top:56px">
-    <div class="ph r34"><span>Foto · Proceso 1</span></div>
-    <div class="ph r34"><span>Foto · Proceso 2</span></div>
-    <div class="ph r34"><span>Foto · Proceso 3</span></div>
+  <div class="g3" style="margin-top:54px"><div class="ph r34"><img src="img/fabricacion_proceso1.jpg" alt="Proceso 1"></div><div class="ph r34"><img src="img/fabricacion_proceso2.jpg" alt="Proceso 2"></div><div class="ph r34"><img src="img/fabricacion_proceso3.jpg" alt="Proceso 3"></div></div>
+  <div class="g3" style="margin-top:36px"><div class="ph r34"><img src="img/fabricacion_proceso4.jpg" alt="Proceso 4"></div><div class="ph r34"><img src="img/fabricacion_proceso5.jpg" alt="Proceso 5"></div><div class="ph r34"><img src="img/fabricacion_proceso6.jpg" alt="Proceso 6"></div></div>
+</section>
+
+<section class="s tone tone-dark" id="experiencias">
+  <div class="head"><div><div class="num">06 · Experiencias</div><h2>Experiencias</h2></div><p>Los instrumentos, en manos de quienes los tocan.</p></div>
+  <div class="g4">
+    <div class="card"><div class="ph r34"><img src="img/experiencia_po_lake.jpg" alt="PO Lake"></div><div class="meta"><h3>PO Lake</h3><div class="sub">Testimonio breve</div></div></div>
+    <div class="card"><div class="ph r34"><img src="img/experiencia_roberto.jpg" alt="Roberto"></div><div class="meta"><h3>Roberto</h3><div class="sub">Testimonio breve</div></div></div>
+    <div class="card"><div class="ph r34"><img src="img/experiencia_teodoro.jpg" alt="Teodoro"></div><div class="meta"><h3>Teodoro</h3><div class="sub">Testimonio breve</div></div></div>
+    <div class="card"><div class="ph r34"><img src="img/experiencia_tio_marce.jpg" alt="Tío Marce"></div><div class="meta"><h3>Tío Marce</h3><div class="sub">Testimonio breve</div></div></div>
   </div>
 </section>
 
-<!-- 06 EXPERIENCIAS -->
-<section class="s" id="experiencias">
-  <div class="head">
-    <div><div class="num">06 · Experiencias</div><h2>Experiencias</h2></div>
-    <p>Los instrumentos, en manos de quienes los tocan.</p>
-  </div>
-  <div class="g3">
-    <div class="card"><div class="ph r34"><span>Foto · Músico 1</span></div><div class="meta"><h3>Nombre</h3><div class="sub">Testimonio breve</div></div></div>
-    <div class="card"><div class="ph r34"><span>Foto · Músico 2</span></div><div class="meta"><h3>Nombre</h3><div class="sub">Testimonio breve</div></div></div>
-    <div class="card"><div class="ph r34"><span>Foto · Músico 3</span></div><div class="meta"><h3>Nombre</h3><div class="sub">Testimonio breve</div></div></div>
-  </div>
-  <div class="ph r169" style="margin-top:56px"><span>Foto · Estudio / Sesión</span></div>
+<section class="s tone tone-dark2" id="acerca">
+  <div class="head"><div><div class="num">07 · Sobre nosotros</div><h2>Acerca de Pablo Oro Instrumentos</h2></div><p>Somos una marca familiar.</p></div>
+  <div class="split" style="align-items:start"><div class="ph r34"><img src="img/acerca_pablo_oro.jpg" alt="Pablo Oro"></div>
+  <div class="txt about"><p class="lead">Todo comenzó con una guitarra, una oportunidad y el deseo de crear algo propio.</p><p>La necesidad de contar con un instrumento profesional para afrontar un nuevo desafío musical fue el punto de partida. En ese momento, lo que inicialmente nació como un proyecto personal comenzó a tomar forma a partir de la combinación de diseño, luthería, artesanía y una cuidada selección de materiales y componentes de primera calidad.</p><p>Así nació De los Santos, nuestro primer modelo de guitarra. Inspirado en la estética automotriz de los años 70, su nombre es un homenaje a Miguel De los Santos, mi abuelo, quien me regaló mi primera guitarra criolla y despertó, sin saberlo, una pasión que me acompañaría toda la vida.</p><p>Las opiniones, el entusiasmo y el apoyo de músicos, amigos y familiares fueron el impulso para dar un paso más y convertir aquella idea en un proyecto compartido: Pablo Oro Instrumentos.</p><p>Con el tiempo, nuevos instrumentos se sumaron a esta historia. Miguel Angel, una guitarra que lleva el nombre de quien me regaló mi primera guitarra eléctrica, y Adama, nuestro modelo de bajo, cuyo nombre nace de las iniciales de Adriana Amanda, mi madre.</p><p>Cada instrumento tiene una historia, una identidad y un propósito. Pero todos comparten una misma filosofía: diseño con personalidad, calidad en cada detalle y la búsqueda de un instrumento que no solo se toque, sino que también inspire.</p><p>Hoy, junto a mi hermano y mi padre, damos vida a este emprendimiento familiar, construyendo instrumentos que llevan algo más que madera, piezas y trabajo artesanal: llevan nuestra historia, nuestra pasión por la música y el deseo de crear algo que perdure.</p></div></div>
 </section>
 
-<!-- 07 ACERCA DE -->
-<section class="s" id="acerca">
-  <div class="head">
-    <div><div class="num">07 · Acerca de</div><h2>Acerca de <em>Pablo Oro</em></h2></div>
-    <p>El luthier detrás de cada instrumento.</p>
-  </div>
-  <div class="split">
-    <div class="ph r34"><span>Foto · Pablo Oro</span></div>
-    <div class="txt">
-      <p>Texto sobre la historia, la trayectoria y la filosofía de Pablo Oro.</p>
-      <p>Espacio reservado para el texto final.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 08 CONTACTO -->
-<section class="s" id="contacto">
-  <div class="head">
-    <div><div class="num">08 · Contacto</div><h2>Contacto</h2></div>
-    <p>Cuéntanos qué instrumento imaginas.</p>
-  </div>
+<section class="s tone tone-bordo" id="contacto">
+  <div class="head"><div><div class="num">08 · Contacto</div><h2>Contactanos</h2></div><p>Cuéntanos qué instrumento imaginas.</p></div>
   <p class="interest">Estoy interesado en:</p>
-  <form class="c" id="cf" onsubmit="return false">
-    <div class="row">
-      <div class="fld"><label for="nombre">Nombre</label><input id="nombre" type="text" autocomplete="name"></div>
-      <div class="fld"><label for="banda">Banda</label><input id="banda" type="text"></div>
-    </div>
-    <div class="row">
-      <div class="fld"><label for="mail">Mail</label><input id="mail" type="email" autocomplete="email"></div>
-      <div class="fld"><label for="tel">Teléfono</label><input id="tel" type="tel" autocomplete="tel"></div>
-    </div>
+  <form class="c" onsubmit="return false">
+    <div class="row"><div class="fld"><label for="nombre">Nombre</label><input id="nombre" type="text" autocomplete="name"></div><div class="fld"><label for="banda">Banda</label><input id="banda" type="text"></div></div>
+    <div class="row"><div class="fld"><label for="mail">Mail</label><input id="mail" type="email" autocomplete="email"></div><div class="fld"><label for="tel">Teléfono</label><input id="tel" type="tel" autocomplete="tel"></div></div>
     <div class="row three">
-      <div class="fld"><label for="instrumento">Instrumento</label>
-        <select id="instrumento"><option value="">Elegir…</option><option>Guitarra</option><option>Bajo</option></select></div>
-      <div class="fld"><label for="modelo">Modelo</label>
-        <select id="modelo"><option value="">Elegir…</option><option>De Los Santos</option><option>Miguel Angel</option><option>Adama Bass</option></select></div>
-      <div class="fld"><label for="color">Color</label>
-        <select id="color"><option value="">Elegir…</option><option>Celeste</option><option>Verde</option><option>Oliva</option><option>Rojo</option><option>Madera</option></select></div>
+      <div class="fld"><label for="instrumento">Instrumento</label><select id="instrumento"><option value="">Elegir…</option><option>Guitarra</option><option>Bajo</option></select></div>
+      <div class="fld"><label for="modelo">Modelo</label><select id="modelo"><option value="">Elegir…</option><option>De los Santos</option><option>Miguel Angel</option><option>Adama Bass</option></select></div>
+      <div class="fld"><label for="color">Color</label><select id="color"><option value="">Elegir…</option><option>Celeste</option><option>Verde</option><option>Oliva</option><option>Rojo</option><option>Madera</option></select></div>
     </div>
-    <a class="send" id="send" href="mailto:info@pablooro.com.ar">Enviar</a>
+    <a class="send" id="send" href="mailto:info@pablooro.com.ar">enviar</a>
     <p class="note">Se abrirá tu programa de correo con los datos completados.</p>
   </form>
 </section>
 
-<footer>
-  <img src="img/logo_cream.png" alt="Pablo Oro">
+<footer class="tone grunge tone-dark">
+  <img src="img/logo_crema.png" alt="Pablo Oro">
   <div class="social">
-    <div><a href="#" id="yt">YouTube</a><small>A definir</small></div>
-    <div><a href="#" id="ig">Instagram</a><small>A definir</small></div>
-    <div><a href="#" id="tt">TikTok</a><small>A definir</small></div>
+    <div><a href="#">YouTube</a><small>A definir</small></div>
+    <div><a href="#">Instagram</a><small>A definir</small></div>
+    <div><a href="#">TikTok</a><small>A definir</small></div>
   </div>
-  <div class="l">Pablo Oro Instrumentos · info@pablooro.com.ar</div>
+  <div class="fl">Pablo Oro Instrumentos · info@pablooro.com.ar</div>
 </footer>
 
 <script>
-(function(){
-  var nav=document.querySelector('.nav'),b=document.getElementById('burger');
-  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);});
-  nav.querySelectorAll('ul a').forEach(function(l){l.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded',false);});});
-})();
-(function(){
-  var ids=['nombre','banda','mail','tel','instrumento','modelo','color'];
-  var labels={nombre:'Nombre',banda:'Banda',mail:'Mail',tel:'Teléfono',instrumento:'Instrumento',modelo:'Modelo',color:'Color'};
-  var a=document.getElementById('send');
-  function upd(){
-    var body='Estoy interesado en:\n\n';
-    ids.forEach(function(i){body+=labels[i]+': '+document.getElementById(i).value+'\n';});
-    var inst=document.getElementById('instrumento').value, mod=document.getElementById('modelo').value;
-    var subj='Consulta Pablo Oro'+(mod?' - '+mod:(inst?' - '+inst:''));
-    a.href='mailto:info@pablooro.com.ar?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  }
-  ids.forEach(function(i){var e=document.getElementById(i);e.addEventListener('input',upd);e.addEventListener('change',upd);});
-  upd();
-})();
+(function(){var nav=document.querySelector('.nav'),b=document.getElementById('burger');
+ b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+ nav.querySelectorAll('ul a').forEach(function(l){l.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded',false);});});})();
+(function(){var ids=['nombre','banda','mail','tel','instrumento','modelo','color'];
+ var lb={nombre:'Nombre',banda:'Banda',mail:'Mail',tel:'Teléfono',instrumento:'Instrumento',modelo:'Modelo',color:'Color'};
+ var a=document.getElementById('send');
+ function upd(){var body='Estoy interesado en:\n\n';ids.forEach(function(i){body+=lb[i]+': '+document.getElementById(i).value+'\n';});
+  var inst=document.getElementById('instrumento').value,mod=document.getElementById('modelo').value;
+  var subj='Consulta Pablo Oro'+(mod?' - '+mod:(inst?' - '+inst:''));
+  a.href='mailto:info@pablooro.com.ar?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);}
+ ids.forEach(function(i){var e=document.getElementById(i);e.addEventListener('input',upd);e.addEventListener('change',upd);});upd();})();
 </script>
-
-</body>
-</html>
+</body></html>
